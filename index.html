@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whiat Company - Outsourcing de Talento Global</title>
+    
+    <!-- Favicon animado dinámico con efecto futurista -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" type="image/svg+xml">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --dark: #0a0a0a;
+            --darker: #000000;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --text: #e0e0e0;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--darker);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+        
+        /* Efecto de partículas de fondo */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--darker);
+        }
+        
+        /* Preloader mejorado */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--darker);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+        
+        .preloader-content {
+            text-align: center;
+        }
+        
+        .preloader-logo {
+            max-width: 180px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 px var(--primary));
+        }
+        
+        .loading-container {
+            width: 300px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+        
+.loading-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, 
+        #c0c0c0 0%,      /* Gris plateado claro */
+        #a8a8a8 25%,     /* Gris medio */
+        #909090 50%,     /* Gris */
+        #a8a8a8 75%,     /* Gris medio */
+        #c0c0c0 100%     /* Gris plateado claro */
+    );
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 8px rgba(192, 192, 192, 0.5);
+}
+
+.loading-text {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #c0c0c0;  /* Cambiado de var(--primary) a plateado */
+    font-family: 'JetBrains Mono', monospace;
+    text-shadow: 0 0 5px rgba(192, 192, 192, 0.3);
+}
+        
+        /* Header mejorado */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--text) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            margin: 0 0.2rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary) !important;
+            background-color: rgba(0, 255, 136, 0.1);
+        }
+        
+        .navbar-toggler {
+            border: 1px solid var(--primary);
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.25);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 255, 136, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Botón de idioma en navbar - MEJORADO */
+        .language-switcher {
+            position: relative;
+            margin-left: 10px;
+        }
+        
+        .language-btn {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--primary);
+            border-radius: 4px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .language-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--dark-gray);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 180px;
+            z-index: 1000;
+            display: none;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .language-dropdown.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .language-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            right: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--dark-gray);
+            transform: rotate(45deg);
+            border-left: 1px solid rgba(0, 255, 136, 0.2);
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        
+        .language-option:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+        }
+        
+        .language-option.active {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .language-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hero section mejorada */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 255, 136, 0.05) 0%, rgba(10, 10, 10, 0) 70%);
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* LOGO CON ANIMACIÓN DE ROTACIÓN - MODIFICACIÓN PRINCIPAL */
+        .logo {
+            max-width: 220px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 10px var(--primary));
+            animation: pulse 3s infinite, rotate 20s linear infinite;
+            border-radius: 50%;
+        }
+        
+        @keyframes pulse {
+            0% { filter: drop-shadow(0 0 5px var(--primary)); }
+            50% { filter: drop-shadow(0 0 15px var(--primary)); }
+            100% { filter: drop-shadow(0 0 5px var(--primary)); }
+        }
+        
+        /* ANIMACIÓN DE ROTACIÓN AGREGADA */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .hero h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        /* Services section mejorada */
+        .services {
+            padding: 80px 0;
+        }
+        
+        /* Sección de Desarrollo Web Fullstack */
+        .fullstack-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(10, 10, 10, 0.95) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fullstack-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 Q500,80 1000,0 L1000,100 L0,100 Z" fill="rgba(0,255,136,0.02)"/></svg>');
+            background-size: cover;
+            opacity: 0.5;
+        }
+        
+        .fullstack-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .fullstack-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 50px;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fullstack-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, transparent 100%);
+            z-index: -1;
+        }
+        
+        .fullstack-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+        }
+        
+        .fullstack-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .fullstack-header h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .fullstack-header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .fullstack-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .fullstack-feature {
+            background: rgba(20, 20, 20, 0.6);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        
+        .fullstack-feature:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .fullstack-feature h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .fullstack-feature p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .pricing-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pricing-card {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 12px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular::before {
+            content: 'MÁS POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary);
+            color: var(--darker);
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+        
+        .pricing-card.popular:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+        
+        .pricing-header {
+            margin-bottom: 25px;
+        }
+        
+        .pricing-header h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            color: var(--white);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .fullstack-cta {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .fullstack-cta h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .fullstack-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Perfil Profesional Section */
+        .profile-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.03) 0%, rgba(10, 10, 10, 0.95) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 Q250,50 500,0 T1000,0 L1000,100 L0,100 Z" fill="rgba(0,255,136,0.02)"/></svg>');
+            background-size: cover;
+        }
+        
+        .profile-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 50px;
+            height: 100%;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, transparent 100%);
+            z-index: -1;
+        }
+        
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            transition: var(--transition);
+        }
+        
+        .profile-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5);
+        }
+        
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .profile-name {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .profile-title {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-tag {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: var(--transition);
+        }
+        
+        .profile-tag:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .profile-content {
+            margin-bottom: 40px;
+        }
+        
+        .profile-content h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .profile-content p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        
+        .profile-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .skill-category h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-category h4 i {
+            font-size: 1.1rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .skill-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .profile-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .profile-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: var(--darker);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 6px;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+        
+        .profile-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+            color: var(--darker);
+        }
+        
+        .profile-btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .profile-btn-outline:hover {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        .service-card p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .service-features li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .service-features li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        
+        /* CTA Section mejorada */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(10, 10, 10, 0.9) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,100 L0,100 Z" fill="rgba(0,255,136,0.03)"/></svg>');
+            background-size: cover;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: var(--darker);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 6px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        }
+        
+        /* Contact Form mejorado */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .form-label {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            padding: 12px 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+            color: var(--white);
+        }
+        
+        /* Footer mejorado */
+        footer {
+            background-color: var(--dark);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            max-width: 180px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 0px var(--primary));
+        }
+        
+        .footer-about {
+            flex: 1;
+            min-width: 300px;
+            margin-right: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-column {
+            min-width: 150px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h4 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links-list li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links-list a {
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links-list a:hover {
+            color: var(--primary);
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-item:hover {
+            background: var(--primary);
+            color: var(--darker);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* WhatsApp Button mejorado */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-button.hidden {
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        
+        .whatsapp-button a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .whatsapp-button a:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-button i {
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        /* Ocultar completamente el widget de Google Translate */
+        #google_translate_element {
+            display: none !important;
+        }
+        
+        /* Ocultar la barra de Google Translate */
+        .goog-te-banner-frame {
+            display: none !important;
+        }
+        
+        .skiptranslate {
+            display: none !important;
+        }
+        
+        body {
+            top: 0 !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .profile-name {
+                font-size: 1.8rem;
+            }
+            
+            .fullstack-header h2 {
+                font-size: 2rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+            
+            .language-switcher {
+                margin-top: 10px;
+                margin-left: 0;
+            }
+            
+            .language-dropdown {
+                right: auto;
+                left: 0;
+            }
+            
+            .language-dropdown::before {
+                right: auto;
+                left: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .profile-header {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .profile-card {
+                padding: 30px;
+            }
+            
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .profile-cta {
+                justify-content: center;
+            }
+            
+            .fullstack-card {
+                padding: 30px;
+            }
+            
+            .fullstack-content, .pricing-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-about {
+                margin-right: 0;
+            }
+            
+            .footer-links {
+                gap: 20px;
+            }
+            
+            .whatsapp-button {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                padding: 20px;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+            
+            .profile-card {
+                padding: 20px;
+            }
+            
+            .profile-name {
+                font-size: 1.6rem;
+            }
+            
+            .profile-title {
+                font-size: 1.1rem;
+            }
+            
+            .fullstack-card {
+                padding: 20px;
+            }
+            
+            .fullstack-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .pricing-card {
+                padding: 25px;
+            }
+            
+            .language-btn {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Efecto de partículas de fondo -->
+    <div id="particles-js"></div>
+    
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="MEDIA/wcl remov.png" alt="Loading" class="preloader-logo">
+            <div class="loading-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <div class="loading-text" id="loading-text">Cargando recursos...</div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">WHIAT COMPANY</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#services">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#fullstack">Desarrollo Web</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#profile">Perfil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contacto</a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="index4.html">Sobre Mí</a>
+</li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index3.html">Garantías</a>
+                        </li>
+                        <li class="nav-item">
+                        </li>
+                        <!-- Botón de idioma en navbar - AHORA FUNCIONA CON GOOGLE TRANSLATE -->
+                        <li class="nav-item language-switcher">
+                            <button class="language-btn" id="languageToggle">
+                                <i class="fas fa-globe"></i> Idioma
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="language-dropdown" id="languageDropdown">
+                                <a href="#" class="language-option active" data-lang="es">
+                                    <img src="https://flagcdn.com/w20/es.png" alt="Español" class="language-flag">
+                                    Español
+                                </a>
+                                <a href="#" class="language-option" data-lang="en">
+                                    <img src="https://flagcdn.com/w20/gb.png" alt="English" class="language-flag">
+                                    English
+                                </a>
+                                <a href="#" class="language-option" data-lang="de">
+                                    <img src="https://flagcdn.com/w20/de.png" alt="Deutsch" class="language-flag">
+                                    Deutsch
+                                </a>
+                                <a href="#" class="language-option" data-lang="ru">
+                                    <img src="https://flagcdn.com/w20/ru.png" alt="Русский" class="language-flag">
+                                    Русский
+                                </a>
+                                <a href="#" class="language-option" data-lang="zh-CN">
+                                    <img src="https://flagcdn.com/w20/cn.png" alt="中文" class="language-flag">
+                                    中文
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="MEDIA/international p.png" alt="Logo" class="logo">
+                <div class="hero-badge">Outsourcing de Talento Global</div>
+                <h1>Empoderando empresas con el mejor talento tecnológico</h1>
+                <p>En Whiat Company, lideramos la integración de inteligencia artificial en el ámbito legal, desarrollando soluciones innovadoras para fortalecer la seguridad jurídica y optimizar los procesos legales.</p>
+                <a href="#contact" class="btn btn-primary">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Experiencia</h2>
+                <p>Soluciones tecnológicas avanzadas para impulsar tu negocio</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Full-Stack Development</h3>
+                        <p>Desarrollamos soluciones completas desde el frontend hasta el backend, utilizando las tecnologías más modernas y eficientes del mercado.</p>
+                        <ul class="service-features">
+                            <li>Aplicaciones web responsivas</li>
+                            <li>APIs robustas y escalables</li>
+                            <li>Integración de bases de datos</li>
+                            <li>Optimización de rendimiento</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Blockchain Implementation</h3>
+                        <p>Implementamos soluciones basadas en blockchain para garantizar transparencia, seguridad y descentralización en tus procesos.</p>
+                        <ul class="service-features">
+                            <li>Contratos inteligentes</li>
+                            <li>Tokens y criptomonedas</li>
+                            <li>Soluciones DeFi</li>
+                            <li>Auditoría de seguridad</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Enterprise Solutions</h3>
+                        <p>Creamos soluciones empresariales escalables que se adaptan a las necesidades específicas de tu organización.</p>
+                        <ul class="service-features">
+                            <li>Sistemas de gestión empresarial</li>
+                            <li>Automatización de procesos</li>
+                            <li>Integración de sistemas legacy</li>
+                            <li>Análisis de datos y reporting</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Custom Programming</h3>
+                        <p>Desarrollamos software personalizado que se ajusta exactamente a tus requerimientos y procesos de negocio.</p>
+                        <ul class="service-features">
+                            <li>Desarrollo a medida</li>
+                            <li>Integraciones específicas</li>
+                            <li>Soluciones únicas</li>
+                            <li>Soporte técnico especializado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Desarrollo Web Fullstack -->
+    <section id="fullstack" class="fullstack-section">
+        <div class="container">
+            <div class="fullstack-container">
+                <div class="fullstack-card">
+                    <div class="fullstack-header">
+                        <h2>Desarrollo Web Fullstack</h2>
+                        <p>Soluciones web completas para empresas, emprendedores y personas. Creamos aplicaciones web modernas, escalables y de alto rendimiento que impulsan tu negocio.</p>
+                    </div>
+                    
+                    <div class="fullstack-content">
+                        <div class="fullstack-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3>Frontend Moderno</h3>
+                            <p>Desarrollamos interfaces de usuario atractivas, responsivas y optimizadas para cualquier dispositivo utilizando las tecnologías más modernas.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Vue.js</span>
+                                <span class="tech-tag">Angular</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">HTML5/CSS3</span>
+                            </div>
+                        </div>
+                        
+                        <div class="fullstack-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3>Backend Robusto</h3>
+                            <p>Construimos APIs seguras, escalables y eficientes que garantizan el funcionamiento óptimo de tu aplicación web.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">.NET</span>
+                            </div>
+                        </div>
+                        
+                        <div class="fullstack-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Bases de Datos</h3>
+                            <p>Diseñamos e implementamos estructuras de datos eficientes para almacenar y gestionar la información de tu aplicación.</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Redis</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing-options">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Básico</h3>
+                                <div class="price">$<span>+ IVA</span></div>
+                                <p>Ideal para sitios web informativos</p>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Diseño web responsivo</li>
+                                <li>Hasta 5 páginas</li>
+                                <li>Formulario de contacto</li>
+                                <li>Integración con redes sociales</li>
+                                <li>Optimización básica SEO</li>
+                                <li>Soporte por 1 mes</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary w-100">Solicitar Cotización</a>
+                        </div>
+                        
+                        <div class="pricing-card popular">
+                            <div class="pricing-header">
+                                <h3>Profesional</h3>
+                                <div class="price">$<span>+ IVA</span></div>
+                                <p>Perfecto para aplicaciones web empresariales</p>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Aplicación web completa</li>
+                                <li>Sistema de autenticación</li>
+                                <li>Panel de administración</li>
+                                <li>Base de datos incluida</li>
+                                <li>Integración con APIs externas</li>
+                                <li>Optimización SEO avanzada</li>
+                                <li>Soporte por 3 meses</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary w-100">Solicitar Cotización</a>
+                        </div>
+                        
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Enterprise</h3>
+                                <div class="price">$<span>+ IVA</span></div>
+                                <p>Soluciones corporativas complejas</p>
+                            </div>
+                            <ul class="pricing-features">
+                                <li>Aplicación web escalable</li>
+                                <li>Arquitectura microservicios</li>
+                                <li>Integración con sistemas legacy</li>
+                                <li>Dashboard analítico</li>
+                                <li>Alta disponibilidad</li>
+                                <li>Seguridad empresarial</li>
+                                <li>Soporte por 6 meses</li>
+                            </ul>
+                            <a href="#contact" class="btn btn-primary w-100">Solicitar Cotización</a>
+                        </div>
+                    </div>
+                    
+                    <div class="fullstack-cta">
+                        <h3>¿Necesitas una solución personalizada?</h3>
+                        <p>Cada proyecto es único. Contáctanos para discutir tus requerimientos específicos y obtener una cotización adaptada a tus necesidades.</p>
+                        <a href="#contact" class="btn btn-primary btn-lg">Solicitar Desarrollo Personalizado</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perfil Profesional Section -->
+    <section id="profile" class="profile-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perfil Profesional</h2>
+                <p>Conoce al fundador y líder detrás de Whiat Company</p>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img src="media/BCHINO.jpeg" alt="Matías Felipe Whiat" class="profile-avatar">
+                        <div class="profile-info">
+                            <h1 class="profile-name">Matías Felipe Whiat</h1>
+                            <p class="profile-title">CEO & Fundador de Whiat Company - Garantias Financueras y Juiridicas s.a.s</p>
+                            <div class="profile-tags">
+                                <span class="profile-tag">Desarrollador Full-Stack</span>
+                                <span class="profile-tag">Especialista Blockchain</span>
+                                <span class="profile-tag">Consultor Tecnológico</span>
+                                <span class="profile-tag">Innovación Legal-Tech</span>
+                            </div>
+                            <div class="contact-links">
+                                <a href="https://www.instagram.com/matiaswhiat/" target="_blank" class="contact-item">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="mailto:matiaswhiat@mail.de" target="_blank" class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="https://wa.me/573334318088" target="_blank" class="contact-item">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/matias-felipe-whiat-56b342240/" target="_blank" class="contact-item">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://github.com/matiaswhiat" target="_blank" class="contact-item">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-cta">
+                     <a href="index4.html" class="profile-btn">
+    <i class="fas fa-globe"></i> Mi Website Oficial
+</a>                    
+     <a href="https://wa.me/573334318088" target="_blank" class="profile-btn profile-btn-outline">
+                            <i class="fab fa-whatsapp"></i> Consulta Inmediata
+                        </a>
+                        <a href="mailto:matiaswhiat@mail.de" class="profile-btn profile-btn-outline">
+                            <i class="fas fa-envelope"></i> Correo Directo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¡Únete Hoy!</h2>
+                <p>Ya sea que seas una empresa en busca de talento o un programador buscando tu próximo desafío, estamos aquí para ti.</p>
+                <a href="#contact" class="btn btn-primary">Comenzar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Ponte en contacto con nosotros para discutir tu proyecto</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form action="https://formspree.io/f/manwrnrq" method="POST" class="contact-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Teléfono (con indicativo)</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+57" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="company" class="form-label">Empresa (opcional)</label>
+                            <input type="text" class="form-control" id="company" name="company">
+                        </div>
+                        <div class="mb-3">
+                            <label for="service" class="form-label">Servicio de Interés</label>
+                            <select class="form-control" id="service" name="service">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="fullstack">Full-Stack Development</option>
+                                <option value="web-basico">Desarrollo Web Básico</option>
+                                <option value="web-profesional">Desarrollo Web Profesional</option>
+                                <option value="web-enterprise">Desarrollo Web Enterprise</option>
+                                <option value="blockchain">Blockchain Implementation</option>
+                                <option value="enterprise">Enterprise Solutions</option>
+                                <option value="custom">Custom Programming</option>
+                                <option value="consulting">Consultoría con Matías Whiat</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <img src="MEDIA/wcl remov.png" alt="Logo" class="footer-logo">
+                    <p>Impulsamos la evolución de la industria legal hacia un futuro más eficiente, seguro y digital. Tu confianza en nosotros es el primer paso hacia un nuevo estándar de excelencia tecnológica en el derecho.</p>
+                    <div class="contact-links">
+                        <a href="https://www.instagram.com/matiaswhiat/" target="_blank" class="contact-item">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="mailto:matiaswhiat@mail.de" target="_blank" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://wa.me/573334318088" target="_blank" class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/matias-felipe-whiat-56b342240/" target="_blank" class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Servicios</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#fullstack">Desarrollo Web Fullstack</a></li>
+                            <li><a href="#services">Blockchain Implementation</a></li>
+                            <li><a href="#services">Enterprise Solutions</a></li>
+                            <li><a href="#services">Custom Programming</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Enlaces</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#services">Servicios</a></li>
+                            <li><a href="#fullstack">Desarrollo Web</a></li>
+                            <li><a href="#profile">Perfil Profesional</a></li>
+                            <li><a href="#contact">Contacto</a></li>
+                            <li><a href="#convenios">Convenios</a></li>
+                            <li><a href="index3.html">Garantías</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul class="footer-links-list">
+                            <li><a href="#">Política de Privacidad</a></li>
+                            <li><a href="#">Términos de Servicio</a></li>
+                            <li><a href="#">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Matías Felipe Whiat - Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-button">
+        <a href="https://wa.me/573334318088" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // ==================== //
+        // FAVICON ANIMADO DINÁMICO PARA WHIAT COMPANY //
+        // ==================== //
+        
+        function createAnimatedFavicon() {
+            // Crear un elemento link para el favicon
+            const faviconLink = document.createElement('link');
+            faviconLink.rel = 'icon';
+            faviconLink.type = 'image/png';
+            document.head.appendChild(faviconLink);
+            
+            // Crear canvas para el favicon animado
+            const canvas = document.createElement('canvas');
+            canvas.width = 32;
+            canvas.height = 32;
+            const ctx = canvas.getContext('2d');
+            
+            // Colores para la animación (escala de verdes neón)
+            const colors = [
+                '#00ff88', '#00cc6a', '#33ff99', '#00aa55',
+                '#66ffaa', '#009944', '#99ffcc', '#22dd77'
+            ];
+            
+            let frame = 0;
+            let colorIndex = 0;
+            let rotation = 0;
+            
+            function drawFavicon() {
+                // Limpiar canvas
+                ctx.clearRect(0, 0, 32, 32);
+                
+                // Configurar fondo negro
+                ctx.fillStyle = '#0A0A0A';
+                ctx.fillRect(0, 0, 32, 32);
+                
+                // Tiempo para animaciones
+                const time = Date.now() / 1000;
+                const pulse = 0.8 + 0.2 * Math.sin(time * 2);
+                
+                // Dibujar logo futurista "WC" con efecto 3D
+                ctx.save();
+                ctx.translate(16, 16);
+                ctx.rotate(rotation);
+                ctx.scale(pulse, pulse);
+                
+                // Círculo exterior con gradiente neón
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 14);
+                gradient.addColorStop(0, colors[colorIndex]);
+                gradient.addColorStop(0.7, colors[(colorIndex + 2) % colors.length]);
+                gradient.addColorStop(1, 'transparent');
+                
+                ctx.beginPath();
+                ctx.arc(0, 0, 12, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                
+                // Borde brillante neón
+                ctx.strokeStyle = colors[colorIndex];
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Logo "WC" estilizado
+                ctx.fillStyle = '#0A0A0A';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('WC', 0, 0);
+                
+                ctx.restore();
+                
+                // Partículas neón girando alrededor
+                for (let i = 0; i < 4; i++) {
+                    const particleAngle = rotation * 2 + (i * Math.PI / 2);
+                    const particleRadius = 16;
+                    const x = 16 + Math.cos(particleAngle) * particleRadius;
+                    const y = 16 + Math.sin(particleAngle) * particleRadius;
+                    
+                    ctx.beginPath();
+                    ctx.fillStyle = colors[(colorIndex + i + 2) % colors.length];
+                    ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Efecto de estela
+                    ctx.beginPath();
+                    ctx.strokeStyle = colors[(colorIndex + i + 2) % colors.length];
+                    ctx.lineWidth = 0.5;
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(16, 16);
+                    ctx.stroke();
+                }
+                
+                // Actualizar favicon
+                faviconLink.href = canvas.toDataURL('image/png');
+                
+                // Avanzar animaciones
+                frame++;
+                rotation += 0.03;
+                
+                if (frame % 10 === 0) {
+                    colorIndex = (colorIndex + 1) % colors.length;
+                }
+                
+                // Continuar animación
+                requestAnimationFrame(drawFavicon);
+            }
+            
+            // Iniciar animación
+            drawFavicon();
+        }
+        
+        // ==================== //
+        // PRELOADER FUNCTIONS //
+        // ==================== //
+        
+        window.addEventListener('load', function() {
+            // Iniciar favicon animado
+            createAnimatedFavicon();
+            
+            let progress = 0;
+            const loadingBar = document.getElementById('loading-bar');
+            const loadingText = document.getElementById('loading-text');
+            const preloader = document.getElementById('preloader');
+            
+            const interval = setInterval(function() {
+                progress += 1;
+                loadingBar.style.width = progress + '%';
+                
+                if (progress <= 30) {
+                    loadingText.textContent = "Cargando recursos...";
+                } else if (progress <= 70) {
+                    loadingText.textContent = "Inicializando componentes...";
+                } else {
+                    loadingText.textContent = "Completando configuración...";
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(function() {
+                        preloader.style.opacity = '0';
+                        setTimeout(function() {
+                            preloader.style.display = 'none';
+                        }, 500);
+                    }, 300);
+                }
+            }, 30);
+        });
+
+        // Efecto de partículas de fondo
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: "#00ff88"
+                },
+                shape: {
+                    type: "circle",
+                    stroke: {
+                        width: 0,
+                        color: "#000000"
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: true,
+                        speed: 2,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00ff88",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false,
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "grab"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 0.5
+                        }
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+
+        // WhatsApp button hide on scroll
+        let whatsappButton = document.querySelector('.whatsapp-button');
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 300) {
+                whatsappButton.classList.add('hidden');
+            } else {
+                whatsappButton.classList.remove('hidden');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Controlador para el selector de idioma
+        const languageToggle = document.getElementById('languageToggle');
+        const languageDropdown = document.getElementById('languageDropdown');
+        const languageOptions = document.querySelectorAll('.language-option');
+        
+        // Mostrar/ocultar el dropdown de idiomas
+        languageToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            languageDropdown.classList.toggle('show');
+        });
+        
+        // Inicializar Google Translate
+        let googleTranslateElement = null;
+        
+        function initializeGoogleTranslate() {
+            if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+                googleTranslateElement = new google.translate.TranslateElement({
+                    pageLanguage: 'es',
+                    includedLanguages: 'es,en,de,ru,zh-CN',
+                    layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,
+                    autoDisplay: false
+                }, 'google_translate_element');
+                
+                // Ocultar completamente el widget
+                hideGoogleTranslateWidget();
+                
+                console.log('Google Translate inicializado');
+            } else {
+                console.log('Google Translate no disponible, reintentando...');
+                setTimeout(initializeGoogleTranslate, 1000);
+            }
+        }
+        
+        // Ocultar completamente el widget de Google Translate
+        function hideGoogleTranslateWidget() {
+            // Ocultar el contenedor principal
+            const translateContainer = document.getElementById('google_translate_element');
+            if (translateContainer) {
+                translateContainer.style.display = 'none';
+            }
+            
+            // Ocultar la barra de Google
+            const googleBanner = document.querySelector('.goog-te-banner-frame');
+            if (googleBanner) {
+                googleBanner.style.display = 'none';
+            }
+            
+            // Ocultar el selector de idiomas de Google
+            const googleSelect = document.querySelector('.goog-te-gadget');
+            if (googleSelect) {
+                googleSelect.style.display = 'none';
+            }
+            
+            // Remover el espacio que deja Google Translate
+            const skipTranslate = document.querySelector('.skiptranslate');
+            if (skipTranslate) {
+                skipTranslate.style.display = 'none';
+            }
+        }
+        
+        // Cambiar idioma usando Google Translate
+        function changeLanguage(lang) {
+            if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+                // Obtener el select de Google Translate
+                const translateSelect = document.querySelector('.goog-te-combo');
+                if (translateSelect) {
+                    translateSelect.value = lang;
+                    
+                    // Disparar el evento de cambio
+                    const event = new Event('change', { bubbles: true });
+                    translateSelect.dispatchEvent(event);
+                    
+                    console.log(`Idioma cambiado a: ${lang}`);
+                    
+                    // Actualizar la interfaz del botón
+                    updateLanguageButton(lang);
+                    
+                    // Mostrar mensaje
+                    showLanguageMessage(lang);
+                }
+            } else {
+                console.log('Google Translate no disponible');
+            }
+        }
+        
+        // Actualizar el botón de idioma
+        function updateLanguageButton(lang) {
+            // Remover clase active de todas las opciones
+            languageOptions.forEach(opt => opt.classList.remove('active'));
+            
+            // Encontrar y activar la opción correspondiente
+            const optionToActivate = document.querySelector(`.language-option[data-lang="${lang}"]`);
+            if (optionToActivate) {
+                optionToActivate.classList.add('active');
+                
+                // Actualizar el texto del botón
+                const langText = optionToActivate.textContent.trim();
+                const flagSrc = optionToActivate.querySelector('.language-flag').src;
+                
+                languageToggle.innerHTML = `
+                    <img src="${flagSrc}" alt="${langText}" class="language-flag" style="margin-right: 5px;">
+                    ${langText.split(' ')[0]}
+                    <i class="fas fa-chevron-down"></i>
+                `;
+            }
+        }
+        
+        // Mostrar mensaje de cambio de idioma
+        function showLanguageMessage(lang) {
+            // Crear mensaje temporal
+            const message = document.createElement('div');
+            message.style.position = 'fixed';
+            message.style.bottom = '100px';
+            message.style.right = '30px';
+            message.style.background = 'var(--dark-gray)';
+            message.style.color = 'var(--primary)';
+            message.style.padding = '15px 20px';
+            message.style.borderRadius = '8px';
+            message.style.border = '1px solid var(--primary)';
+            message.style.zIndex = '1000';
+            message.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            message.style.fontSize = '0.9rem';
+            message.style.fontWeight = '500';
+            
+            // Mensajes según el idioma
+            const messages = {
+                'es': '🌐 Idioma cambiado a Español',
+                'en': '🌐 Language changed to English',
+                'de': '🌐 Sprache zu Deutsch geändert',
+                'ru': '🌐 Язык изменен на Русский',
+                'zh-CN': '🌐 语言已更改为中文'
+            };
+            
+            message.textContent = messages[lang] || '🌐 Idioma cambiado';
+            document.body.appendChild(message);
+            
+            // Remover mensaje después de 3 segundos
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(message);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Configurar eventos para las opciones de idioma
+        languageOptions.forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                changeLanguage(lang);
+                
+                // Cerrar el dropdown
+                languageDropdown.classList.remove('show');
+            });
+        });
+        
+        // Cerrar dropdown al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (!languageToggle.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.remove('show');
+            }
+        });
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('header');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+        
+        // Efecto de aparición para la sección de perfil
+        const profileSection = document.querySelector('.profile-section');
+        const profileCard = document.querySelector('.profile-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    profileCard.style.opacity = '1';
+                    profileCard.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        if (profileSection) {
+            observer.observe(profileSection);
+            profileCard.style.opacity = '0';
+            profileCard.style.transform = 'translateY(30px)';
+            profileCard.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        }
+        
+        // Efecto de aparición para la sección de desarrollo web
+        const fullstackSection = document.querySelector('.fullstack-section');
+        const fullstackCard = document.querySelector('.fullstack-card');
+        
+        const observer2 = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    fullstackCard.style.opacity = '1';
+                    fullstackCard.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        if (fullstackSection) {
+            observer2.observe(fullstackSection);
+            fullstackCard.style.opacity = '0';
+            fullstackCard.style.transform = 'translateY(30px)';
+            fullstackCard.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        }
+        
+        // Resaltar automáticamente la opción "Desarrollo Web Fullstack" en el formulario cuando se hace clic en los botones de cotización
+        document.querySelectorAll('a[href="#contact"]').forEach(button => {
+            button.addEventListener('click', function() {
+                // Añadir un pequeño retraso para asegurar que el formulario esté visible
+                setTimeout(() => {
+                    const serviceSelect = document.getElementById('service');
+                    if (serviceSelect) {
+                        serviceSelect.value = 'fullstack';
+                    }
+                }, 500);
+            });
+        });
+        
+        // Inicializar Google Translate cuando se cargue el script
+        function googleTranslateElementInit() {
+            console.log('googleTranslateElementInit llamado');
+            initializeGoogleTranslate();
+        }
+        
+        // Verificar si Google Translate está cargado
+        function checkGoogleTranslateLoaded() {
+            if (typeof google !== 'undefined' && google.translate) {
+                console.log('Google Translate está disponible');
+                googleTranslateElementInit();
+            } else {
+                console.log('Esperando a que Google Translate se cargue...');
+                setTimeout(checkGoogleTranslateLoaded, 500);
+            }
+        }
+        
+        // Iniciar la verificación después de que la página cargue
+        window.addEventListener('load', function() {
+            setTimeout(checkGoogleTranslateLoaded, 1000);
+        });
+    </script>
+    
+    <!-- Script de Google Translate - Cargado pero oculto -->
+    <div id="google_translate_element" style="display: none;"></div>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
